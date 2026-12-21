@@ -1,0 +1,30 @@
+{
+  "30": {
+    "label": "On/Off",
+    "cmd": { "on": "t" }
+  },
+  "31": {
+    "label": "Brillo+",
+    "cmd": { "bri": "5~255~15" }
+  },
+  "32": {
+    "label": "Brillo-",
+    "cmd": { "bri": "5~255~-15" }
+  },
+  "33": {
+    "label": "Preset+",
+    "cmd": { "ps": "1~250~" }
+  },
+  "34": {
+    "label": "Preset-",
+    "cmd": { "ps": "1~250~-" }
+  },
+  "35": {
+    "label": "Efecto+",
+    "cmd": { "seg": [{ "fx": "~" }] }
+  },
+  "36": {
+    "label": "Efecto-",
+    "cmd": { "seg": [{ "fx": "~-" }] }
+  }
+}
