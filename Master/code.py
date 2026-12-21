@@ -10,7 +10,16 @@ t_even = t_act()
 on = True #para saber si el sistema debe estar activo
 
 #aqui van los receptores con la direccion fisica y la mac
-disp = rec.recep("test", "0",0, 'u'), rec.recep("USB","0",1,'u')#, rec.recep("ESPNow","40915151EDA2",3,'a')
+disp = rec.recep("test", "0",0, 'u'), rec.recep("USB","0",1,'u')#, rec.recep("ESPNow","40915151EDA2",3,'a')#, rec.recep("WLED", "", )
+
+"""disp_espnow = []
+for i in disp:
+    if i.dir == "ESPNow" or i.dir == "wled":
+        disp_espnow.append(i)
+        
+if disp_esp != []:
+    esp.setup()"""
+
 Ndisp = len(disp)
 CD.g_rec[0] = disp[ind].img
 #esp.setup(disp) #envía las direcciones MAC de los receptores al ESP
