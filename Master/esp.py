@@ -4,7 +4,7 @@ from time import sleep as sl
 led = dio.DigitalInOut(board.LED)
 led.switch_to_output()
                     #Rx, Tx
-uart = busio.UART(board.GP16, board.GP17, baudrate = 74880) #lo mismo es al reves
+uart = busio.UART(board.GP16, board.GP17, baudrate = 115200) #lo mismo es al reves
 
 def limpia(lec):
     men = ''
