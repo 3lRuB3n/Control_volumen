@@ -31,6 +31,6 @@ class recep:
         elif Dir == "test":
             self.envia = print
         elif Dir == "wled":
-            self.envia = wled.envia_wled
+            self.envia = lambda mens: wled.envia_wled(self.letra, mens)
         elif Dir == "ESPNow":
-            self.envia = esp.envia_espnow
+            self.envia = lambda mens: esp.envia_esp(self.letra, mens)

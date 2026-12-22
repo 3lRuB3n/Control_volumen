@@ -11,11 +11,11 @@ t_even = t_act()
 on = True
 
 #aqui van los receptores con la direccion fisica y la mac
-disp = [rec.recep("USB","0",1,'u')#, rec.recep("test", "0",0, 'u'), rec.recep("ESPNow","40915151EDA2",3,'a')
+disp = [rec.recep("USB","0",1,'u'), rec.recep("wled","40915152A5C5",3,'a') #, rec.recep("test", "0",0, 'u'), 
 ]
 Ndisp = len(disp)
 CD.g_rec[0] = disp[ind].img
-#esp.setup(disp)
+esp.setup(disp)
 
 while True:
     if t_act() > t_even + t_espera:
