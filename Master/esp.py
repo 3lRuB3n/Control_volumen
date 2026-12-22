@@ -3,7 +3,7 @@ import board, digitalio as dio
 from time import sleep as sl
 
 env = print # se cambiará por uart.write o como sesa, ya se verá
-rec = input # se cambiará por uart.readline
+rec = input # se cambiará por lee_linea
 uart = None
 
 def lee_linea():
@@ -15,7 +15,6 @@ def lee_linea():
 def handshake():
     env("PING")
     for x in range(31):
-        #data = lee_linea()
         data = rec()
         if (data=="READY"):
             return 0
@@ -33,7 +32,6 @@ def envia_macs(recep):
     for i in recep:
         if envia_certif(f"ADD:{i.letra}:{'W' if i.dir == 'wled' else 'M'}:{i.mac}", f"OK:{i.letra}"): #W para wled, M pq si no lo es por ser una w al reves
             return 2
-    
     return 0
         
 def setup(receptores):
@@ -42,7 +40,7 @@ def setup(receptores):
     led.value = True
     
     global uart
-    #uart = UART(RX, TX, baudrate=115200)#configuramos el puerto serie (rx,tx)
+    #uart = UART(tX, rx, baudrate=115200, timeout = 0.2)#configuramos el puerto serie (rx,tx)
     
     try:
         recep_espn = [r for r in receptores if r.dir in ("wled", "ESPNow")]
@@ -59,8 +57,7 @@ def setup(receptores):
         led.value = False
         led.deinit()
 
-def trad(mens):
-    dicc = {"sil": 38, #igual que 37
+trad = {"sil": 38, #igual que 37
             "playPau":37, #nasti de plasti en wled
             "sig":35,
             "ant":34,
@@ -68,7 +65,6 @@ def trad(mens):
             "volMas":31,
             "onOff":30 
             }
-    return(dicc.get(mens))
 
 def envia_certif(mensaje, respuesta, reint=3, espera=0.2):
     for _ in range(reint+1):
@@ -78,9 +74,27 @@ def envia_certif(mensaje, respuesta, reint=3, espera=0.2):
             return 0
         if data and data.startswith("ERR"):
             return 1
-        sl(espera)
+        sl(espera if _ < reint else 0)
         
     return 1
         
 
-def envia_esp(letra, mens):  pass  
+def envia_esp(letra, mens):
+    global trad
+    comando = trad.get(mens)
+    if comando == None:
+        return 1
+    return envia_certif(f"CMD:{letra}:{comando}", f"OK:{letra}", espera = 0, reint = 1) * 2
+    
+"""
+setup:
+0: funciona bien
+1: no hay receptores wled/ESPNow
+2: no responde el esp (handshake)
+3: error al registrar las MACs (CLR o ADD)
+
+envia_esp:
+0: enviado y confirmado por el esp
+1: comando desconocido en trad()
+2: el esp devolvió ERR o no contestó a tiempo
+"""
