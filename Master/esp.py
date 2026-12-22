@@ -16,7 +16,7 @@ def handshake():
     env("PING")
     for x in range(31):
         data = rec()
-        if (data=="READY"):
+        if (data=="PONG"):
             return 0
         
         if (x%6 == 5):
@@ -32,6 +32,8 @@ def envia_macs(recep):
     for i in recep:
         if envia_certif(f"ADD:{i.letra}:{'W' if i.dir == 'wled' else 'M'}:{i.mac}", f"OK:{i.letra}"): #W para wled, M pq si no lo es por ser una w al reves
             return 2
+    if envia_certif("FIN_ADD", "OK:FIN_ADD"):
+        return 3
     return 0
         
 def setup(receptores):
